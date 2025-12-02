@@ -27,18 +27,31 @@
 </template>
 
 <script>
+import { onMounted } from 'vue'
 import { useProductStore } from '../stores/product'
 import { useUserStore } from '../stores/user'
+import { useOrderStore } from '../stores/order'
 
 export default {
   name: 'Dashboard',
   setup() {
     const productStore = useProductStore()
     const userStore = useUserStore()
+    const orderStore = useOrderStore()
+
+    // Initialize data when component mounts
+    onMounted(() => {
+      if (productStore.products.length === 0) {
+        productStore.fetchProducts()
+      }
+      // Load orders from localStorage if needed
+      orderStore.loadFromLocalStorage()
+    })
 
     return {
       productStore,
-      userStore
+      userStore,
+      orderStore
     }
   }
 }
